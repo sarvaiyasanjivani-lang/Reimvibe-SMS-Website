@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reimvibe SMS - Fees Collection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>REIMVIBE SMS</h2>
+
+    <a href="/">Dashboard</a>
+    <a href="/">Students</a>
+    <a href="/">Fees Collection</a>
+    <a href="/">Fees History</a>
+    <a href="/">Reports</a>
+    <a href="/">Settings</a>
+</div>
+
+<div class="main">
+
+    <header>
+        <h2>Fees Management Dashboard</h2>
+        <span>School Administrator</span>
+    </header>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Total Fees</p>
+            <h2 id="totalFees">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>Collected Fees</p>
+            <h2 id="collectedFees">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>Pending Fees</p>
+            <h2 id="pendingFees">₹0</h2>
+        </div>
+
+        <div class="card">
+            <p>Student Records</p>
+            <h2 id="totalStudents">0</h2>
+        </div>
+
+    </div>
+
+    <section class="panel">
+
+        <h2>Fees Collection Form</h2>
+
+        <form id="feesForm">
+
+            <input type="text"
+                   id="studentName"
+                   placeholder="Student Name"
+                   required>
+
+            <input type="text"
+                   id="studentClass"
+                   placeholder="Student Class"
+                   required>
+
+            <input type="number"
+                   id="totalFee"
+                   placeholder="Total Fees"
+                   min="1"
+                   required>
+
+            <input type="number"
+                   id="paidFee"
+                   placeholder="Paid Fees"
+                   min="0"
+                   required>
+
+            <button type="submit">
+                Save Fees
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Student Fees Records</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Class</th>
+                        <th>Total</th>
+                        <th>Paid</th>
+                        <th>Pending</th>
+                    </tr>
+                </thead>
+
+                <tbody id="feesTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}">
+</script>
+
+</body>
+</html>
